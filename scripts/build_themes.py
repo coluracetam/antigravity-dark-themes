@@ -58,22 +58,24 @@ THEMES: list[dict[str, Any]] = [
     {
         "id": "blue-terminal",
         "label": "Blue Terminal",
-        "surfaces": ("#0a0f18", "#0c121d", "#0f1622", "#121a28"),
-        "text": ("#5cd2ff", "#1fa8ff", "#1496f5"),
-        "words": "#3bc4ff",
-        "accent": "#1a90ff",
-        "danger": "#ff5a5f",
-        "success": "#00d4c0",
-        "warning": "#ffc02e",
-        "pro": "#7a7dff",
+        "surfaces": ("#060918", "#0e142a", "#0a0f22", "#111b36"),
+        "sidebarStrong": "#142040",
+        "exactDarker": True,
+        "text": ("#66ccff", "#59a2ff", "#5c8ed6"),
+        "words": "#3cb8ff",
+        "accent": "#59a2ff",
+        "danger": "#ff5c7c",
+        "success": "#4ee870",
+        "warning": "#f5a642",
+        "pro": "#b88cff",
         "git": {
-            "added": "#00d4c0",
-            "removed": "#ff5a5f",
-            "modified": "#ffc02e",
-            "merged": "#7a7dff",
-            "closed": "#f0525a",
-            "conflicting": "#ff9340",
-            "draft": "#1496f5",
+            "added": "#4ee870",
+            "removed": "#ff5c7c",
+            "modified": "#f5a642",
+            "merged": "#b88cff",
+            "closed": "#ff5c7c",
+            "conflicting": "#f17434",
+            "draft": "#5c8ed6",
         },
         "glowAlpha": "1f",
     },
@@ -169,15 +171,14 @@ def rgb_distance(a: str, b: str) -> float:
 
 
 def build_theme(spec: dict[str, Any], depth: str, multi_depth: bool) -> dict[str, Any]:
-    if depth == "darker" and spec["id"] != "green-terminal":
-        kept = (0.90, 1.35, 0.95, 1.10)
-        sb_strong_factor = 1.45
+    if depth == "darker" and spec.get("exactDarker"):
+        s0, s1, s2, s3 = spec["surfaces"]
+        sidebar_strong = spec["sidebarStrong"]
     else:
         kept = DEPTH_MULTIPLIERS[depth]
         sb_strong_factor = SIDEBAR_STRONG_MULTIPLIERS[depth]
-
-    s0, s1, s2, s3 = (dim_hex(surf, factor) for surf, factor in zip(spec["surfaces"], kept))
-    sidebar_strong = dim_hex(spec["surfaces"][2], sb_strong_factor)
+        s0, s1, s2, s3 = (dim_hex(surf, factor) for surf, factor in zip(spec["surfaces"], kept))
+        sidebar_strong = dim_hex(spec["surfaces"][2], sb_strong_factor)
     text_primary, text_secondary, text_muted = spec["text"]
     foreground = spec["words"] or text_primary
     primary = spec["accent"]
