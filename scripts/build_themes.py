@@ -30,75 +30,9 @@ SIDEBAR_STRONG_MULTIPLIERS: dict[str, float] = {
     "original": 1.35,
 }
 
-# Exact palettes from coluracetam/dark-themes/hooks/themes.ts
+# Palettes adapted from coluracetam/dark-themes/hooks/themes.ts
 # (Green Terminal's id is normalized from "terminal" to "green-terminal".)
 THEMES: list[dict[str, Any]] = [
-    {
-        "id": "red-terminal",
-        "label": "Red Terminal",
-        "surfaces": ("#070303", "#0b0505", "#0f0707", "#130909"),
-        "text": ("#ff4d4d", "#f53f3f", "#e63a3a"),
-        "words": "#ff3d3d",
-        "accent": "#ff1f1f",
-        "danger": "#ff4fb0",
-        "success": "#3fd6a0",
-        "warning": "#ffb52e",
-        "pro": "#ff8a5c",
-        "git": {
-            "added": "#3fd6a0",
-            "removed": "#ff4fb0",
-            "modified": "#ffb52e",
-            "merged": "#ff8a5c",
-            "closed": "#ff4fb0",
-            "conflicting": "#ffb52e",
-            "draft": "#e63a3a",
-        },
-        "glowAlpha": "1a",
-    },
-    {
-        "id": "orange-terminal",
-        "label": "Orange Terminal",
-        "surfaces": ("#0a0602", "#0f0a05", "#140d07", "#18110a"),
-        "text": ("#ff9f3e", "#e37b12", "#c76c10"),
-        "words": "#ff8a14",
-        "accent": "#ff7300",
-        "danger": "#ff4d5e",
-        "success": "#4fd68a",
-        "warning": "#ffe03a",
-        "pro": "#ff9f7a",
-        "git": {
-            "added": "#4fd68a",
-            "removed": "#ff4d5e",
-            "modified": "#ffe03a",
-            "merged": "#ff9f7a",
-            "closed": "#ff4d5e",
-            "conflicting": "#ffe03a",
-            "draft": "#c76c10",
-        },
-        "glowAlpha": "1a",
-    },
-    {
-        "id": "yellow-terminal",
-        "label": "Yellow Terminal",
-        "surfaces": ("#090702", "#0d0b05", "#110e07", "#15120a"),
-        "text": ("#ffd60a", "#ccab08", "#998006"),
-        "words": "#ffd60a",
-        "accent": "#ffc800",
-        "danger": "#ff5a52",
-        "success": "#5fdc7a",
-        "warning": "#ff962e",
-        "pro": "#ffb054",
-        "git": {
-            "added": "#5fdc7a",
-            "removed": "#ff5a52",
-            "modified": "#ff962e",
-            "merged": "#ffb054",
-            "closed": "#ff5a52",
-            "conflicting": "#ff962e",
-            "draft": "#998006",
-        },
-        "glowAlpha": "17",
-    },
     {
         "id": "green-terminal",
         "label": "Green Terminal",
@@ -122,28 +56,6 @@ THEMES: list[dict[str, Any]] = [
         "glowAlpha": "1a",
     },
     {
-        "id": "cyan-terminal",
-        "label": "Cyan Terminal",
-        "surfaces": ("#071314", "#0a1819", "#0e1d1f", "#122325"),
-        "text": ("#00e5ff", "#00c1d6", "#009cad"),
-        "words": "#00e5ff",
-        "accent": "#00c8f0",
-        "danger": "#ff5f66",
-        "success": "#3dff9e",
-        "warning": "#ffc53d",
-        "pro": "#5aa8ff",
-        "git": {
-            "added": "#3dff9e",
-            "removed": "#ff5f66",
-            "modified": "#ffc53d",
-            "merged": "#5aa8ff",
-            "closed": "#ff5f66",
-            "conflicting": "#ffc53d",
-            "draft": "#009cad",
-        },
-        "glowAlpha": "17",
-    },
-    {
         "id": "blue-terminal",
         "label": "Blue Terminal",
         "surfaces": ("#0a0f18", "#0c121d", "#0f1622", "#121a28"),
@@ -164,72 +76,6 @@ THEMES: list[dict[str, Any]] = [
             "draft": "#1496f5",
         },
         "glowAlpha": "1f",
-    },
-    {
-        "id": "purple-terminal",
-        "label": "Purple Terminal",
-        "surfaces": ("#070510", "#0c0915", "#110d1a", "#15111f"),
-        "text": ("#cfa0ff", "#ae6df0", "#a366e0"),
-        "words": "#b974ff",
-        "accent": "#a040ff",
-        "danger": "#ff5470",
-        "success": "#2fd8b0",
-        "warning": "#ffc042",
-        "pro": "#ff6ad5",
-        "git": {
-            "added": "#2fd8b0",
-            "removed": "#ff5470",
-            "modified": "#ffc042",
-            "merged": "#ff6ad5",
-            "closed": "#ff5470",
-            "conflicting": "#ffc042",
-            "draft": "#a366e0",
-        },
-        "glowAlpha": "1f",
-    },
-    {
-        "id": "pink-terminal",
-        "label": "Pink Terminal",
-        "surfaces": ("#070305", "#0b0508", "#0f070b", "#13090e"),
-        "text": ("#ff4da6", "#f53f9a", "#e63a90"),
-        "words": "#ff3d9e",
-        "accent": "#ff1f8f",
-        "danger": "#ff6a3c",
-        "success": "#35d9a8",
-        "warning": "#ffc23d",
-        "pro": "#b884ff",
-        "git": {
-            "added": "#35d9a8",
-            "removed": "#ff6a3c",
-            "modified": "#ffc23d",
-            "merged": "#b884ff",
-            "closed": "#ff6a3c",
-            "conflicting": "#ffc23d",
-            "draft": "#e63a90",
-        },
-        "glowAlpha": "1a",
-    },
-    {
-        "id": "white-terminal",
-        "label": "White Terminal",
-        "surfaces": ("#101112", "#141516", "#191a1b", "#1e1f20"),
-        "text": ("#f2f4f5", "#bfc1c2", "#8c8e8e"),
-        "words": "#f2f4f5",
-        "accent": "#c9ced2",
-        "danger": "#ff6b6b",
-        "success": "#5fd38d",
-        "warning": "#f2bd4b",
-        "pro": "#a9b4c0",
-        "git": {
-            "added": "#5fd38d",
-            "removed": "#ff6b6b",
-            "modified": "#f2bd4b",
-            "merged": "#a9b4c0",
-            "closed": "#ff6b6b",
-            "conflicting": "#f2bd4b",
-            "draft": "#8c8e8e",
-        },
-        "glowAlpha": "12",
     },
 ]
 
@@ -324,12 +170,8 @@ def rgb_distance(a: str, b: str) -> float:
 
 def build_theme(spec: dict[str, Any], depth: str, multi_depth: bool) -> dict[str, Any]:
     if depth == "darker" and spec["id"] != "green-terminal":
-        if spec["id"] in ("red-terminal", "pink-terminal", "purple-terminal"):
-            kept = (1.40, 1.65, 1.25, 1.35)
-            sb_strong_factor = 1.60
-        else:
-            kept = (0.90, 1.35, 0.95, 1.10)
-            sb_strong_factor = 1.45
+        kept = (0.90, 1.35, 0.95, 1.10)
+        sb_strong_factor = 1.45
     else:
         kept = DEPTH_MULTIPLIERS[depth]
         sb_strong_factor = SIDEBAR_STRONG_MULTIPLIERS[depth]

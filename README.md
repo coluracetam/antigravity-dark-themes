@@ -1,22 +1,15 @@
 # Dark Themes for Google Antigravity
 
-A UI theme plugin for Google Antigravity featuring nine neon, terminal-style dark themes — red, orange, yellow, green, cyan, blue, purple, pink, and white — companion to [coluracetam/dark-themes](https://github.com/coluracetam/dark-themes) for Claude Code.
+A UI theme plugin for Google Antigravity featuring two neon, terminal-style dark themes — **Blue Terminal** and **Green Terminal** — companion to [coluracetam/dark-themes](https://github.com/coluracetam/dark-themes) for Claude Code.
 
 ## Themes
 
 | Label | File / ID | Feel |
 | --- | --- | --- |
 | Blue Terminal | `blue-terminal` | Vibrant electric blue phosphor |
-| Cyan Terminal | `cyan-terminal` | Neon cyan phosphor |
 | Green Terminal | `green-terminal` | Classic phosphor green (`terminal` in the Claude Code mod) |
-| Orange Terminal | `orange-terminal` | Glowing amber-orange |
-| Pink Terminal | `pink-terminal` | Neon rose pink |
-| Purple Terminal | `purple-terminal` | Electric purple |
-| Red Terminal | `red-terminal` | Pure neon red |
-| White Terminal | `white-terminal` | Clean monochrome white |
-| Yellow Terminal | `yellow-terminal` | Bright yellow phosphor |
 
-All nine themes use solid, tinted dark terminal surfaces with clearly separated sidebars, translucent neon-tinted hairlines, full 18-token Prism syntax highlighting, and Strong contrast overrides (`sidebarStrong`, `cardStrong`, `borderStrong`, `cardBorderStrong`).
+Both themes use solid, tinted dark terminal surfaces with clearly separated sidebars, translucent neon-tinted hairlines, full 18-token Prism syntax highlighting, and Strong contrast overrides (`sidebarStrong`, `cardStrong`, `borderStrong`, `cardBorderStrong`).
 
 ## Install
 

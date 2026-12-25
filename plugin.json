@@ -2,7 +2,7 @@
   "name": "dark-themes",
   "displayName": "Dark Themes",
   "version": "1.0.0",
-  "description": "Nine terminal-style dark UI themes — red, orange, yellow, green, cyan, blue, purple, pink, and white — for Google Antigravity.",
+  "description": "Two terminal-style dark UI themes — Blue Terminal and Green Terminal — for Google Antigravity.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "coluracetam",
