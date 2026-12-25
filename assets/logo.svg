@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Dark Themes">
+  <rect x="13" y="19" width="102" height="90" rx="16" fill="#090b0f" stroke="#6a7380" stroke-width="3"/>
+  <rect x="16" y="22" width="96" height="84" rx="13" fill="none" stroke="#1e242e" stroke-width="1.5"/>
+  <line x1="16" y1="39" x2="112" y2="39" stroke="#252c36" stroke-width="2"/>
+  <circle cx="29" cy="30.5" r="2.75" fill="#ff4d4d"/>
+  <circle cx="39" cy="30.5" r="2.75" fill="#ffd60a"/>
+  <circle cx="49" cy="30.5" r="2.75" fill="#3fd873"/>
+  <path d="M90 27.5 L94.5 30.5 L90 33.5" fill="none" stroke="#8c96a4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="97" y1="33.5" x2="103" y2="33.5" stroke="#8c96a4" stroke-width="2" stroke-linecap="round"/>
+
+  <circle cx="40" cy="56" r="7.5" fill="#ff3d3d" fill-opacity="0.24"/>
+  <circle cx="40" cy="56" r="5" fill="#ff3d3d"/>
+  <circle cx="64" cy="56" r="7.5" fill="#ff8a14" fill-opacity="0.24"/>
+  <circle cx="64" cy="56" r="5" fill="#ff8a14"/>
+  <circle cx="88" cy="56" r="7.5" fill="#ffd60a" fill-opacity="0.24"/>
+  <circle cx="88" cy="56" r="5" fill="#ffd60a"/>
+
+  <circle cx="40" cy="74" r="7.5" fill="#3fd873" fill-opacity="0.24"/>
+  <circle cx="40" cy="74" r="5" fill="#3fd873"/>
+  <circle cx="64" cy="74" r="7.5" fill="#00e5ff" fill-opacity="0.24"/>
+  <circle cx="64" cy="74" r="5" fill="#00e5ff"/>
+  <circle cx="88" cy="74" r="7.5" fill="#0080ff" fill-opacity="0.24"/>
+  <circle cx="88" cy="74" r="5" fill="#0080ff"/>
+
+  <circle cx="40" cy="92" r="7.5" fill="#a040ff" fill-opacity="0.24"/>
+  <circle cx="40" cy="92" r="5" fill="#a040ff"/>
+  <circle cx="64" cy="92" r="7.5" fill="#ff3d9e" fill-opacity="0.24"/>
+  <circle cx="64" cy="92" r="5" fill="#ff3d9e"/>
+  <circle cx="88" cy="92" r="7.5" fill="#f2f4f5" fill-opacity="0.24"/>
+  <circle cx="88" cy="92" r="5" fill="#f2f4f5"/>
+</svg>

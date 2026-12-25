@@ -1,0 +1,18 @@
+{
+  "name": "dark-themes",
+  "displayName": "Dark Themes",
+  "version": "1.0.0",
+  "description": "Nine terminal-style dark UI themes — red, orange, yellow, green, cyan, blue, purple, pink, and white — for Google Antigravity.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "coluracetam",
+    "url": "https://github.com/coluracetam"
+  },
+  "homepage": "https://github.com/coluracetam/antigravity-dark-themes",
+  "repository": "https://github.com/coluracetam/antigravity-dark-themes",
+  "suggestedPrompts": [
+    "Tune one of the Dark Themes palettes or tweak its contrast",
+    "Add Black (#000000) or Original depth variants to Dark Themes",
+    "Add subtle CRT scanline wallpapers to one of the Dark Themes"
+  ]
+}
