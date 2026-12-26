@@ -1,15 +1,15 @@
 # Dark Themes for Google Antigravity
 
-A UI theme plugin for Google Antigravity featuring two neon, terminal-style dark themes — **Blue Terminal** and **Green Terminal** — companion to [coluracetam/dark-themes](https://github.com/coluracetam/dark-themes) for Claude Code.
+A UI theme plugin for Google Antigravity featuring two refined, low-fatigue terminal-style dark themes — **Blue Terminal** and **Green Terminal** — companion to [coluracetam/dark-themes](https://github.com/coluracetam/dark-themes) for Claude Code.
 
 ## Themes
 
 | Label | File / ID | Feel |
 | --- | --- | --- |
-| Blue Terminal | `blue-terminal` | Vibrant electric blue phosphor |
-| Green Terminal | `green-terminal` | Classic phosphor green (`terminal` in the Claude Code mod) |
+| Blue Terminal | `blue-terminal` | Deep midnight navy, breathable ice-blue prose, luminous electric blue accents, subtle ambient Home glow |
+| Green Terminal | `green-terminal` | Deep CRT phosphor-slate green, velvety mint prose, emerald accents, subtle ambient Home glow |
 
-Both themes use solid, tinted dark terminal surfaces with clearly separated sidebars, translucent neon-tinted hairlines, full 18-token Prism syntax highlighting, and Strong contrast overrides (`sidebarStrong`, `cardStrong`, `borderStrong`, `cardBorderStrong`).
+Both themes pair translucent layered surfaces (`sidebar`, `card`, `sidebarStrong`, `cardStrong`), whisper-thin tinted hairlines, full 18-token Prism syntax highlighting, and subtle radial phosphor SVG wallpapers on the Home screen while keeping Chat crisp and distraction-free.
 
 ## Install
 
@@ -27,25 +27,14 @@ Or manually copy `plugin.json`, `themes/`, `assets/`, `README.md`, and `LICENSE`
 
 Then open **Customizations > Plugins > Dark Themes** and click **Apply** on any theme card under **Themes**, or switch anytime under **Settings > Appearance > Preset** (revert to `Default` there whenever you like).
 
-## Differences from the Claude Code mod
-
-Google Antigravity UI theme plugins are declarative JSON bundles (`seeds`, `syntax`, and optional `wallpapers`) without a runtime JavaScript hook, so there is no `/dark-theme` slash command, live picker pane, or chat-prose monospace `fontFamily` override.
-
-## Regenerating or switching depths
-
-Run the generator and contrast validator script to rebuild `themes/` (supports `darker`, `black`, `original`, or `all`):
+## Rebuilding & Validating
 
 ```bash
-python3 scripts/build_themes.py --depth darker
+python3 scripts/build_themes.py
+python3 scripts/build_themes.py --install ~/.gemini/config/plugins/dark-themes
 ```
 
-To rebuild and sync directly into your local Antigravity plugin folder:
-
-```bash
-python3 scripts/build_themes.py --depth darker --install ~/.gemini/config/plugins/dark-themes
-```
-
-The script validates schema keys, hex formats, size limits (<= 64 KiB per file, <= 32 themes), reserved built-in label collisions, Euclidean color separation for warnings/errors, and WCAG AA contrast thresholds across every theme and surface.
+The script validates schema keys, hex formats, size limits (<= 64 KiB per theme, <= 512 KiB per SVG), SVG well-formedness, reserved built-in label collisions, Euclidean separation for warnings/errors, and WCAG AA contrast thresholds across composited surfaces and all 18 syntax tokens.
 
 ## License
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate and validate Google Antigravity dark-themes plugin JSON files.
 
-Palettes and depth multipliers are adapted from coluracetam/dark-themes (MIT).
+Originally inspired by coluracetam/dark-themes (MIT), refined for long-session
+readability with translucent layered surfaces and subtle Home ambient SVG glows.
 """
 
 from __future__ import annotations
@@ -18,75 +19,110 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-DEPTH_MULTIPLIERS: dict[str, tuple[float, float, float, float]] = {
-    "black": (0.0, 0.55, 0.36, 0.46),
-    "darker": (0.3, 1.0, 0.48, 0.56),
-    "original": (1.0, 1.2, 1.0, 1.0),
-}
-
-SIDEBAR_STRONG_MULTIPLIERS: dict[str, float] = {
-    "black": 0.70,
-    "darker": 1.15,
-    "original": 1.35,
-}
-
-# Palettes adapted from coluracetam/dark-themes/hooks/themes.ts
-# (Green Terminal's id is normalized from "terminal" to "green-terminal".)
 THEMES: list[dict[str, Any]] = [
-    {
-        "id": "green-terminal",
-        "label": "Green Terminal",
-        # Exact darker-depth resolved tokens from coluracetam/dark-themes make-colors.js
-        "surfaces": ("#030604", "#060a07", "#090f0a", "#0c150f"),
-        "sidebarStrong": "#090f0a",
-        "exactDarker": True,
-        "text": ("#74e08e", "#58bd72", "#48a05f"),
-        "words": None,
-        "accent": "#009651",
-        "primaryForeground": "#000000",
-        "link": "#00c75f",
-        "danger": "#ea978c",
-        "success": "#79ce79",
-        "warning": "#cba845",
-        "pro": "#3ec1a3",
-        "border": "#7eec981a",
-        "cardBorder": "#7eec981f",
-        "borderStrong": "#7eec9833",
-        "cardBorderStrong": "#7eec9840",
-        "git": {
-            "added": "#5fcf7a",
-            "removed": "#e0705f",
-            "modified": "#d9b44a",
-            "merged": "#5fc9b0",
-            "closed": "#cf6a5b",
-            "conflicting": "#d98f4a",
-            "draft": "#48a05f",
-        },
-        "glowAlpha": "1a",
-    },
     {
         "id": "blue-terminal",
         "label": "Blue Terminal",
-        "surfaces": ("#040611", "#0a0f21", "#070b1a", "#0d152b"),
-        "sidebarStrong": "#101933",
-        "exactDarker": True,
-        "text": ("#85d8ff", "#6eb8ff", "#669ce8"),
-        "words": "#5cc8ff",
-        "accent": "#59a2ff",
-        "danger": "#ff5c7c",
-        "success": "#4ee870",
-        "warning": "#f5a642",
-        "pro": "#b88cff",
-        "git": {
-            "added": "#4ee870",
-            "removed": "#ff5c7c",
-            "modified": "#f5a642",
-            "merged": "#b88cff",
-            "closed": "#ff5c7c",
-            "conflicting": "#f17434",
-            "draft": "#669ce8",
+        "mode": "dark",
+        "seeds": {
+            "background": "#070b18",
+            "foreground": "#b8dcff",
+            "primary": "#59a2ff",
+            "primaryForeground": "#050914",
+            "codeForeground": "#78d2ff",
+            "sidebar": "#0c1328e6",
+            "card": "#101a34d9",
+            "homeGlow": "#4d94ff1f",
+            "border": "#7ab4ff24",
+            "cardBorder": "#7ab4ff2e",
+            "link": "#78b8ff",
+            "success": "#6ce0a8",
+            "warning": "#f2be6b",
+            "error": "#ff7a96",
+            "sidebarStrong": "#121d3af0",
+            "cardStrong": "#162344f0",
+            "borderStrong": "#8ec2ff47",
+            "cardBorderStrong": "#8ec2ff59",
         },
-        "glowAlpha": "1f",
+        "syntax": {
+            "comment": "#6b91bf",
+            "punctuation": "#759bc7",
+            "property": "#8cc4ff",
+            "deleted": "#ff7a96",
+            "inserted": "#7be0b8",
+            "tag": "#ff7a96",
+            "constant": "#f2be6b",
+            "number": "#f2be6b",
+            "string": "#7be0b8",
+            "attrName": "#8cc4ff",
+            "builtin": "#78d2ff",
+            "operator": "#7cb2f5",
+            "variable": "#c2e0ff",
+            "attrValue": "#7be0b8",
+            "keyword": "#b49cff",
+            "function": "#5ec2ff",
+            "className": "#ffd28a",
+            "regex": "#f59e6c",
+        },
+        "wallpapers": {
+            "home": {
+                "src": "assets/blue-home.svg",
+                "rendering": "auto",
+                "opacity": 0.9,
+            }
+        },
+    },
+    {
+        "id": "green-terminal",
+        "label": "Green Terminal",
+        "mode": "dark",
+        "seeds": {
+            "background": "#060c08",
+            "foreground": "#b2e6bf",
+            "primary": "#2ec272",
+            "primaryForeground": "#040a06",
+            "codeForeground": "#72e392",
+            "sidebar": "#0a150ee6",
+            "card": "#0f1e15d9",
+            "homeGlow": "#2ec2721a",
+            "border": "#74e08e1f",
+            "cardBorder": "#74e08e29",
+            "link": "#5ce09e",
+            "success": "#7ee08e",
+            "warning": "#e6c873",
+            "error": "#eb8a7c",
+            "sidebarStrong": "#112218f0",
+            "cardStrong": "#15291df0",
+            "borderStrong": "#8ae8a340",
+            "cardBorderStrong": "#8ae8a352",
+        },
+        "syntax": {
+            "comment": "#619972",
+            "punctuation": "#6ba37c",
+            "property": "#85d69b",
+            "deleted": "#eb8a7c",
+            "inserted": "#7ee08e",
+            "tag": "#eb8a7c",
+            "constant": "#e6c873",
+            "number": "#e6c873",
+            "string": "#9ee88e",
+            "attrName": "#85d69b",
+            "builtin": "#7ce0c8",
+            "operator": "#74c48b",
+            "variable": "#bce8c7",
+            "attrValue": "#7ee08e",
+            "keyword": "#5fd4b8",
+            "function": "#5ee88b",
+            "className": "#f0d68a",
+            "regex": "#e8a86b",
+        },
+        "wallpapers": {
+            "home": {
+                "src": "assets/green-home.svg",
+                "rendering": "auto",
+                "opacity": 0.9,
+            }
+        },
     },
 ]
 
@@ -159,9 +195,12 @@ ALLOWED_PLUGIN_KEYS = {
 }
 
 
-def dim_hex(color: str, factor: float) -> str:
-    channels = [round(int(color[i : i + 2], 16) * factor) for i in (1, 3, 5)]
-    return "#" + "".join(f"{min(255, max(0, c)):02x}" for c in channels)
+def composite_over(fg: str, bg: str) -> str:
+    if len(fg) == 7:
+        return fg
+    alpha = int(fg[7:9], 16) / 255.0
+    out = [round(int(fg[i : i + 2], 16) * alpha + int(bg[i : i + 2], 16) * (1.0 - alpha)) for i in (1, 3, 5)]
+    return "#" + "".join(f"{min(255, max(0, c)):02x}" for c in out)
 
 
 def relative_luminance(color: str) -> float:
@@ -179,77 +218,20 @@ def rgb_distance(a: str, b: str) -> float:
     return math.sqrt(sum((int(a[i : i + 2], 16) - int(b[i : i + 2], 16)) ** 2 for i in (1, 3, 5)))
 
 
-def build_theme(spec: dict[str, Any], depth: str, multi_depth: bool) -> dict[str, Any]:
-    if depth == "darker" and spec.get("exactDarker"):
-        s0, s1, s2, s3 = spec["surfaces"]
-        sidebar_strong = spec["sidebarStrong"]
-    else:
-        kept = DEPTH_MULTIPLIERS[depth]
-        sb_strong_factor = SIDEBAR_STRONG_MULTIPLIERS[depth]
-        s0, s1, s2, s3 = (dim_hex(surf, factor) for surf, factor in zip(spec["surfaces"], kept))
-        sidebar_strong = dim_hex(spec["surfaces"][2], sb_strong_factor)
-    text_primary, text_secondary, text_muted = spec["text"]
-    foreground = spec["words"] or text_primary
-    primary = spec["accent"]
-
-    # Prefer explicit primaryForeground, else tinted background ink if it clears AA,
-    # otherwise fall back to whichever of pure black or white has higher contrast.
-    if "primaryForeground" in spec:
-        primary_foreground = spec["primaryForeground"]
-    elif contrast_ratio(s0, primary) >= 4.5:
-        primary_foreground = s0
-    else:
-        primary_foreground = "#000000" if contrast_ratio("#000000", primary) >= contrast_ratio("#ffffff", primary) else "#ffffff"
-
-    theme_id = f"{spec['id']}-{depth}" if multi_depth else spec["id"]
-    label = f"{spec['label']} ({depth.title()})" if multi_depth else spec["label"]
-    git = spec["git"]
-
-    return {
-        "id": theme_id,
-        "label": label,
-        "mode": "dark",
-        "seeds": {
-            "background": s0,
-            "foreground": foreground,
-            "primary": primary,
-            "primaryForeground": primary_foreground,
-            "codeForeground": text_primary,
-            "sidebar": s1,
-            "card": s2,
-            "homeGlow": f"{primary}{spec['glowAlpha']}",
-            "border": spec.get("border", f"{text_secondary}3d"),
-            "cardBorder": spec.get("cardBorder", f"{text_secondary}36"),
-            "link": spec.get("link", spec["pro"]),
-            "success": spec["success"],
-            "warning": spec["warning"],
-            "error": spec["danger"],
-            "sidebarStrong": sidebar_strong,
-            "cardStrong": s3,
-            "borderStrong": spec.get("borderStrong", f"{text_primary}5c"),
-            "cardBorderStrong": spec.get("cardBorderStrong", f"{text_primary}66"),
-        },
-        "syntax": {
-            "comment": text_muted,
-            "punctuation": text_muted,
-            "property": text_secondary,
-            "deleted": git["removed"],
-            "inserted": git["added"],
-            "tag": spec["danger"],
-            "constant": spec["warning"],
-            "number": spec["warning"],
-            "string": git["added"],
-            "attrName": text_secondary,
-            "builtin": spec["pro"],
-            "operator": text_secondary,
-            "variable": foreground,
-            "attrValue": git["added"],
-            "keyword": spec["pro"],
-            "function": text_primary,
-            "className": spec["warning"],
-            "regex": git["conflicting"],
-        },
-    }
+def validate_svg_file(svg_path: Path, label: str) -> list[str]:
+    errors: list[str] = []
+    if not svg_path.is_file():
+        return [f"{label} missing: {svg_path}"]
+    raw = svg_path.read_bytes()
+    if len(raw) > 512 * 1024:
+        errors.append(f"{label} exceeds 512 KiB: {len(raw)} bytes")
+    text = raw.decode("utf-8")
+    if "<!DOCTYPE" in text or "<!ENTITY" in text:
+        errors.append(f"{label} must not contain a DTD internal subset")
+    root_el = ET.fromstring(text)
+    if root_el.tag != "{http://www.w3.org/2000/svg}svg":
+        errors.append(f"{label} unexpected root tag: {root_el.tag}")
+    return errors
 
 
 def validate_theme(theme: dict[str, Any], raw_bytes: bytes, seen_ids: set[str], seen_labels: set[str]) -> list[str]:
@@ -269,8 +251,10 @@ def validate_theme(theme: dict[str, Any], raw_bytes: bytes, seen_ids: set[str], 
         errors.append(f"{tid}: duplicate label {label!r}")
     seen_labels.add(label)
 
-    if set(theme.keys()) != {"id", "label", "mode", "seeds", "syntax"}:
-        errors.append(f"{tid}: unexpected top-level keys {sorted(theme.keys())}")
+    allowed_top = {"id", "label", "mode", "seeds", "syntax", "wallpapers"}
+    unknown_top = set(theme.keys()) - allowed_top
+    if unknown_top:
+        errors.append(f"{tid}: unexpected top-level keys {sorted(unknown_top)}")
     if theme["mode"] != "dark":
         errors.append(f"{tid}: expected mode 'dark', got {theme['mode']!r}")
 
@@ -292,15 +276,26 @@ def validate_theme(theme: dict[str, Any], raw_bytes: bytes, seen_ids: set[str], 
         if not OPAQUE_HEX_RE.match(val):
             errors.append(f"{tid}: syntax.{key} must be opaque #rrggbb, got {val!r}")
 
+    for surface_key, wp in theme.get("wallpapers", {}).items():
+        if surface_key not in {"home", "chat", "chatColumn"}:
+            errors.append(f"{tid}: invalid wallpaper surface {surface_key!r}")
+            continue
+        src = wp.get("src", "")
+        wp_path = (REPO_ROOT / src).resolve()
+        if not str(wp_path).startswith(str(REPO_ROOT.resolve())):
+            errors.append(f"{tid}: wallpaper {surface_key} escapes plugin root: {src!r}")
+        else:
+            errors.extend(validate_svg_file(wp_path, f"{tid} wallpaper.{surface_key}"))
+
+    bg = seeds["background"]
     surfaces = {
-        "background": seeds["background"],
-        "sidebar": seeds["sidebar"],
-        "card": seeds["card"],
-        "sidebarStrong": seeds["sidebarStrong"],
-        "cardStrong": seeds["cardStrong"],
+        "background": bg,
+        "sidebar": composite_over(seeds["sidebar"], bg),
+        "card": composite_over(seeds["card"], bg),
+        "sidebarStrong": composite_over(seeds["sidebarStrong"], bg),
+        "cardStrong": composite_over(seeds["cardStrong"], bg),
     }
 
-    # Body text & primary control text: WCAG AA >= 4.5:1
     for sname, scolor in surfaces.items():
         ratio = contrast_ratio(seeds["foreground"], scolor)
         if ratio < 4.5:
@@ -309,7 +304,6 @@ def validate_theme(theme: dict[str, Any], raw_bytes: bytes, seen_ids: set[str], 
     if pr < 4.5:
         errors.append(f"{tid}: primaryForeground on primary is {pr:.2f}:1 (< 4.5:1)")
 
-    # Accents, inline code, links, status tokens, and syntax tokens: >= 3.0:1 (and warn below 4.5:1)
     for token_name in ("codeForeground", "link", "success", "warning", "error"):
         for sname in ("background", "card", "cardStrong"):
             ratio = contrast_ratio(seeds[token_name], surfaces[sname])
@@ -322,7 +316,6 @@ def validate_theme(theme: dict[str, Any], raw_bytes: bytes, seen_ids: set[str], 
             if ratio < 4.5:
                 errors.append(f"{tid}: syntax.{key} on {sname} is {ratio:.2f}:1 (< 4.5:1)")
 
-    # Preserve original repo guarantee: error & warning distinct from foreground.
     for token_name in ("error", "warning"):
         dist = rgb_distance(seeds[token_name], seeds["foreground"])
         if dist <= 60:
@@ -340,19 +333,7 @@ def validate_manifest_and_logo(root: Path) -> list[str]:
         errors.append(f"plugin.json has unknown keys: {sorted(unknown)}")
     logo_rel = manifest.get("logo")
     if logo_rel:
-        logo_path = root / logo_rel
-        if not logo_path.is_file():
-            errors.append(f"logo missing: {logo_rel}")
-        else:
-            raw = logo_path.read_bytes()
-            if len(raw) > 512 * 1024:
-                errors.append(f"logo exceeds 512 KiB: {len(raw)} bytes")
-            text = raw.decode("utf-8")
-            if "<!DOCTYPE" in text or "<!ENTITY" in text:
-                errors.append("logo SVG must not contain a DTD internal subset")
-            root_el = ET.fromstring(text)
-            if root_el.tag != "{http://www.w3.org/2000/svg}svg":
-                errors.append(f"logo SVG unexpected root tag: {root_el.tag}")
+        errors.extend(validate_svg_file(root / logo_rel, "logo SVG"))
     return errors
 
 
@@ -369,12 +350,6 @@ def install_bundle(src_root: Path, dst_root: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--depth",
-        choices=("darker", "black", "original", "all"),
-        default="darker",
-        help="Depth multiplier(s) to generate (default: darker)",
-    )
-    parser.add_argument(
         "--install",
         type=Path,
         default=None,
@@ -387,21 +362,16 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    depths = list(DEPTH_MULTIPLIERS.keys()) if args.depth == "all" else [args.depth]
-    multi_depth = len(depths) > 1
     themes_dir = REPO_ROOT / "themes"
-
     errors = validate_manifest_and_logo(REPO_ROOT)
 
     if not args.check_only:
         if themes_dir.exists():
             shutil.rmtree(themes_dir)
         themes_dir.mkdir(parents=True, exist_ok=True)
-        for depth in depths:
-            for spec in THEMES:
-                theme = build_theme(spec, depth, multi_depth)
-                out_path = themes_dir / f"{theme['id']}.json"
-                out_path.write_text(json.dumps(theme, indent=2) + "\n", encoding="utf-8")
+        for theme in THEMES:
+            out_path = themes_dir / f"{theme['id']}.json"
+            out_path.write_text(json.dumps(theme, indent=2) + "\n", encoding="utf-8")
 
     theme_files = sorted(themes_dir.glob("*.json"))
     if not theme_files:
@@ -419,12 +389,14 @@ def main() -> int:
         errors.extend(validate_theme(theme, raw, seen_ids, seen_labels))
 
         seeds = theme["seeds"]
-        fg_bg = contrast_ratio(seeds["foreground"], seeds["background"])
-        fg_card = contrast_ratio(seeds["foreground"], seeds["card"])
+        bg = seeds["background"]
+        card_eff = composite_over(seeds["card"], bg)
+        fg_bg = contrast_ratio(seeds["foreground"], bg)
+        fg_card = contrast_ratio(seeds["foreground"], card_eff)
         pri = contrast_ratio(seeds["primaryForeground"], seeds["primary"])
-        com = contrast_ratio(theme["syntax"]["comment"], seeds["card"])
+        com = contrast_ratio(theme["syntax"]["comment"], card_eff)
         print(
-            f"  {path.name:28s}  bg={seeds['background']}  card={seeds['card']}  "
+            f"  {path.name:22s}  bg={bg}  card={seeds['card']}  "
             f"fg={fg_bg:5.2f}/{fg_card:5.2f}:1  pri={pri:5.2f}:1  cmt={com:4.2f}:1  ({len(raw)} B)"
         )
 
@@ -434,7 +406,7 @@ def main() -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print(f"\nOK: {len(theme_files)} themes, plugin.json, and assets/logo.svg passed all checks.")
+    print(f"\nOK: {len(theme_files)} themes, plugin.json, and SVG assets passed all checks.")
 
     if args.install is not None:
         install_bundle(REPO_ROOT, args.install.expanduser())
