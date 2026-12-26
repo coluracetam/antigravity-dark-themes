@@ -36,14 +36,23 @@ THEMES: list[dict[str, Any]] = [
     {
         "id": "green-terminal",
         "label": "Green Terminal",
-        "surfaces": ("#0a140c", "#0e1a11", "#122015", "#16261a"),
+        # Exact darker-depth resolved tokens from coluracetam/dark-themes make-colors.js
+        "surfaces": ("#030604", "#060a07", "#090f0a", "#0c150f"),
+        "sidebarStrong": "#090f0a",
+        "exactDarker": True,
         "text": ("#74e08e", "#58bd72", "#48a05f"),
         "words": None,
-        "accent": "#3fd873",
-        "danger": "#e0705f",
-        "success": "#7fd47f",
-        "warning": "#d9b44a",
-        "pro": "#5fc9b0",
+        "accent": "#009651",
+        "primaryForeground": "#000000",
+        "link": "#00c75f",
+        "danger": "#ea978c",
+        "success": "#79ce79",
+        "warning": "#cba845",
+        "pro": "#3ec1a3",
+        "border": "#7eec981a",
+        "cardBorder": "#7eec981f",
+        "borderStrong": "#7eec9833",
+        "cardBorderStrong": "#7eec9840",
         "git": {
             "added": "#5fcf7a",
             "removed": "#e0705f",
@@ -183,9 +192,11 @@ def build_theme(spec: dict[str, Any], depth: str, multi_depth: bool) -> dict[str
     foreground = spec["words"] or text_primary
     primary = spec["accent"]
 
-    # Prefer the tinted background ink on primary controls when it clears AA;
+    # Prefer explicit primaryForeground, else tinted background ink if it clears AA,
     # otherwise fall back to whichever of pure black or white has higher contrast.
-    if contrast_ratio(s0, primary) >= 4.5:
+    if "primaryForeground" in spec:
+        primary_foreground = spec["primaryForeground"]
+    elif contrast_ratio(s0, primary) >= 4.5:
         primary_foreground = s0
     else:
         primary_foreground = "#000000" if contrast_ratio("#000000", primary) >= contrast_ratio("#ffffff", primary) else "#ffffff"
@@ -207,16 +218,16 @@ def build_theme(spec: dict[str, Any], depth: str, multi_depth: bool) -> dict[str
             "sidebar": s1,
             "card": s2,
             "homeGlow": f"{primary}{spec['glowAlpha']}",
-            "border": f"{text_secondary}3d",
-            "cardBorder": f"{text_secondary}36",
-            "link": spec["pro"],
+            "border": spec.get("border", f"{text_secondary}3d"),
+            "cardBorder": spec.get("cardBorder", f"{text_secondary}36"),
+            "link": spec.get("link", spec["pro"]),
             "success": spec["success"],
             "warning": spec["warning"],
             "error": spec["danger"],
             "sidebarStrong": sidebar_strong,
             "cardStrong": s3,
-            "borderStrong": f"{text_primary}5c",
-            "cardBorderStrong": f"{text_primary}66",
+            "borderStrong": spec.get("borderStrong", f"{text_primary}5c"),
+            "cardBorderStrong": spec.get("cardBorderStrong", f"{text_primary}66"),
         },
         "syntax": {
             "comment": text_muted,
