@@ -1,6 +1,6 @@
 # Dark Themes for Google Antigravity
 
-A UI theme plugin for Google Antigravity featuring two refined, low-fatigue terminal-style dark themes — **Blue Terminal** and **Green Terminal** — companion to [coluracetam/dark-themes](https://github.com/coluracetam/dark-themes) for Claude Code.
+A UI theme plugin for Google Antigravity featuring three refined, low-fatigue dark themes — **Blue Terminal**, **Green Terminal**, and **Dark Dune** (inspired by COSMIC Desktop's *Dunes Dark*) — companion to [coluracetam/dark-themes](https://github.com/coluracetam/dark-themes) for Claude Code.
 
 ## Themes
 
@@ -8,8 +8,9 @@ A UI theme plugin for Google Antigravity featuring two refined, low-fatigue term
 | --- | --- | --- |
 | Blue Terminal | `blue-terminal` | Deep midnight navy, breathable ice-blue prose, luminous electric blue accents, subtle ambient Home glow |
 | Green Terminal | `green-terminal` | Deep CRT phosphor-slate green, velvety mint prose, emerald accents, subtle ambient Home glow |
+| Dark Dune | `dark-dune` | Warm umber and slate surfaces matching COSMIC Desktop's *Dunes Dark*, desert-sandstone accent, subtle dune horizon Home wallpaper |
 
-Both themes pair translucent layered surfaces (`sidebar`, `card`, `sidebarStrong`, `cardStrong`), whisper-thin tinted hairlines, full 18-token Prism syntax highlighting, and subtle radial phosphor SVG wallpapers on the Home screen while keeping Chat crisp and distraction-free.
+Both terminal themes and Dark Dune pair translucent layered surfaces (`sidebar`, `card`, `sidebarStrong`, `cardStrong`), whisper-thin tinted hairlines, full 18-token Prism syntax highlighting, and subtle SVG wallpapers on the Home screen while keeping Chat crisp and distraction-free.
 
 ## Install
 

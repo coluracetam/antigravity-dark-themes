@@ -124,6 +124,58 @@ THEMES: list[dict[str, Any]] = [
             }
         },
     },
+    {
+        "id": "dark-dune",
+        "label": "Dark Dune",
+        "mode": "dark",
+        "seeds": {
+            "background": "#2a2826",
+            "foreground": "#eee6dd",
+            "primary": "#d2b297",
+            "primaryForeground": "#1f1c19",
+            "codeForeground": "#e8c49a",
+            "sidebar": "#31363be6",
+            "card": "#383532d9",
+            "homeGlow": "#d2b29724",
+            "border": "#d2b29724",
+            "cardBorder": "#d2b29733",
+            "link": "#a1c0eb",
+            "success": "#92cf9c",
+            "warning": "#f7e062",
+            "error": "#fda1a0",
+            "sidebarStrong": "#383e45f0",
+            "cardStrong": "#403e3bf0",
+            "borderStrong": "#d2b29747",
+            "cardBorderStrong": "#d2b29759",
+        },
+        "syntax": {
+            "comment": "#b6aba0",
+            "punctuation": "#c2b6aa",
+            "property": "#d2b297",
+            "deleted": "#fda1a0",
+            "inserted": "#92cf9c",
+            "tag": "#ffa090",
+            "constant": "#ffbd59",
+            "number": "#ffbd59",
+            "string": "#92cf9c",
+            "attrName": "#e2c4a8",
+            "builtin": "#63d0df",
+            "operator": "#cabab4",
+            "variable": "#f0e8df",
+            "attrValue": "#a6d9a8",
+            "keyword": "#e79cfe",
+            "function": "#a1c0eb",
+            "className": "#f7e062",
+            "regex": "#ffa37d",
+        },
+        "wallpapers": {
+            "home": {
+                "src": "assets/dark-dune-home.svg",
+                "rendering": "auto",
+                "opacity": 0.9,
+            }
+        },
+    },
 ]
 
 RESERVED_DARK_LABELS = {

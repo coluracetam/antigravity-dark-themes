@@ -4,12 +4,16 @@
   <line x1="16" y1="40" x2="112" y2="40" stroke="#252f3b" stroke-width="2"/>
   <circle cx="29" cy="31" r="2.75" fill="#3bc4ff"/>
   <circle cx="39" cy="31" r="2.75" fill="#3fd873"/>
+  <circle cx="49" cy="31" r="2.75" fill="#d2b297"/>
   <path d="M90 28 L94.5 31 L90 34" fill="none" stroke="#8c96a4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   <line x1="97" y1="34" x2="103" y2="34" stroke="#8c96a4" stroke-width="2" stroke-linecap="round"/>
 
-  <circle cx="48" cy="74" r="16" fill="#3bc4ff" fill-opacity="0.2"/>
-  <circle cx="48" cy="74" r="10.5" fill="#3bc4ff"/>
+  <circle cx="40" cy="74" r="14.5" fill="#3bc4ff" fill-opacity="0.2"/>
+  <circle cx="40" cy="74" r="9.5" fill="#3bc4ff"/>
 
-  <circle cx="80" cy="74" r="16" fill="#3fd873" fill-opacity="0.2"/>
-  <circle cx="80" cy="74" r="10.5" fill="#3fd873"/>
+  <circle cx="64" cy="74" r="14.5" fill="#3fd873" fill-opacity="0.2"/>
+  <circle cx="64" cy="74" r="9.5" fill="#3fd873"/>
+
+  <circle cx="88" cy="74" r="14.5" fill="#d2b297" fill-opacity="0.22"/>
+  <circle cx="88" cy="74" r="9.5" fill="#d2b297"/>
 </svg>
